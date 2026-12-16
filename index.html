@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Gestão financeira pessoal: gastos, cartões, dívidas, metas, patrimônio e assistente." />
+    <meta name="theme-color" content="#8a05be" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Financeiro" />
+    <link rel="apple-touch-icon" href="assets/img/icon.svg" />
+    <title>Financeiro Pessoal</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%238a05be'/%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-3a2 2 0 1 1 0-4h4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      /* evita "flash" do tema errado ao carregar */
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem("financeiro_v1") || "{}");
+          var t = (s.settings && s.settings.theme) || "auto";
+          var d = t === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : t;
+          document.documentElement.setAttribute("data-theme", d);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot">Carregando…</div>
+    </div>
+    <noscript style="display:block;padding:40px;text-align:center;font-family:sans-serif">Este aplicativo precisa de JavaScript ativado.</noscript>
+
+    <!-- Bibliotecas (locais, funcionam offline) -->
+    <script src="assets/js/vendor/chart.umd.min.js"></script>
+    <script src="assets/js/vendor/xlsx.full.min.js"></script>
+    <script src="assets/js/vendor/jspdf.umd.min.js"></script>
+    <script src="assets/js/vendor/jspdf.autotable.min.js"></script>
+
+    <!-- Núcleo -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/finance.js"></script>
+    <script src="assets/js/features.js"></script>
+    <script src="assets/js/ai.js"></script>
+    <script src="assets/js/ia-local.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/categorias.js"></script>
+    <script src="assets/js/nomes.js"></script>
+    <script src="assets/js/classificacao.js"></script>
+    <script src="assets/js/recorrencia.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/export.js"></script>
+    <script src="assets/js/import.js"></script>
+    <script src="assets/js/import-pluggy.js"></script>
+    <script src="assets/js/import-porto.js"></script>
+
+    <!-- Páginas -->
+    <script src="assets/js/pages/dashboard.js"></script>
+    <script src="assets/js/pages/extrato.js"></script>
+    <script src="assets/js/pages/movimentacoes.js"></script>
+    <script src="assets/js/pages/cartao.js"></script>
+    <script src="assets/js/pages/parcelas.js"></script>
+    <script src="assets/js/pages/dividas.js"></script>
+    <script src="assets/js/pages/investimentos.js"></script>
+    <script src="assets/js/pages/metas.js"></script>
+    <script src="assets/js/pages/planejamento.js"></script>
+    <script src="assets/js/pages/gamificacao.js"></script>
+    <script src="assets/js/pages/estatisticas.js"></script>
+    <script src="assets/js/pages/orcamento.js"></script>
+    <script src="assets/js/pages/saude.js"></script>
+    <script src="assets/js/pages/conexoes.js"></script>
+    <script src="assets/js/pages/assistente.js"></script>
+    <script src="assets/js/pages/relatorios.js"></script>
+    <script src="assets/js/pages/config.js"></script>
+
+    <!-- Shell / bootstrap (por último) -->
+    <script src="assets/js/app.js"></script>
+
+    <!-- PWA: service worker + captura do prompt de instalação -->
+    <script>
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        window.__deferredPrompt = e;
+        window.dispatchEvent(new Event("pwa-installable"));
+      });
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("service-worker.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>

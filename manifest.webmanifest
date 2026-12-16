@@ -1,0 +1,20 @@
+{
+  "name": "Financeiro Pessoal",
+  "short_name": "Financeiro",
+  "description": "Gestão financeira pessoal: patrimônio, dívidas, metas e assistente.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0c11",
+  "theme_color": "#8a05be",
+  "icons": [
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Dashboard", "url": "./index.html#/dashboard" },
+    { "name": "Dívidas", "url": "./index.html#/dividas" },
+    { "name": "Assistente", "url": "./index.html#/assistente" }
+  ]
+}

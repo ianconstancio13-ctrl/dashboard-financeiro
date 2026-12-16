@@ -1,0 +1,21 @@
+{
+  "name": "dashboard-financeiro-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend (Express + SQLite) do Financeiro Pessoal",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "pdf-parse": "^2.4.5"
+  }
+}
